@@ -1,0 +1,22 @@
+[17-Jul-2026 17:39:39 UTC] PHP Warning:  include(header1.php): failed to open stream: No such file or directory in /home/depocep/public_html/404.php on line 1
+[17-Jul-2026 17:39:39 UTC] PHP Warning:  include(header1.php): failed to open stream: No such file or directory in /home/depocep/public_html/404.php on line 1
+[17-Jul-2026 17:39:39 UTC] PHP Warning:  include(): Failed opening 'header1.php' for inclusion (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/depocep/public_html/404.php on line 1
+[17-Jul-2026 17:39:39 UTC] PHP Warning:  include(header2.php): failed to open stream: No such file or directory in /home/depocep/public_html/404.php on line 3
+[17-Jul-2026 17:39:39 UTC] PHP Warning:  include(header2.php): failed to open stream: No such file or directory in /home/depocep/public_html/404.php on line 3
+[17-Jul-2026 17:39:39 UTC] PHP Warning:  include(): Failed opening 'header2.php' for inclusion (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/depocep/public_html/404.php on line 3
+[17-Jul-2026 17:39:39 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function fetchAll() in /home/depocep/public_html/footer.php:8
+Stack trace:
+#0 /home/depocep/public_html/404.php(11): include()
+#1 {main}
+  thrown in /home/depocep/public_html/footer.php on line 8
+[17-Jul-2026 17:39:51 UTC] PHP Warning:  include(header1.php): failed to open stream: No such file or directory in /home/depocep/public_html/404.php on line 1
+[17-Jul-2026 17:39:51 UTC] PHP Warning:  include(header1.php): failed to open stream: No such file or directory in /home/depocep/public_html/404.php on line 1
+[17-Jul-2026 17:39:51 UTC] PHP Warning:  include(): Failed opening 'header1.php' for inclusion (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/depocep/public_html/404.php on line 1
+[17-Jul-2026 17:39:51 UTC] PHP Warning:  include(header2.php): failed to open stream: No such file or directory in /home/depocep/public_html/404.php on line 3
+[17-Jul-2026 17:39:51 UTC] PHP Warning:  include(header2.php): failed to open stream: No such file or directory in /home/depocep/public_html/404.php on line 3
+[17-Jul-2026 17:39:51 UTC] PHP Warning:  include(): Failed opening 'header2.php' for inclusion (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/depocep/public_html/404.php on line 3
+[17-Jul-2026 17:39:51 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function fetchAll() in /home/depocep/public_html/footer.php:8
+Stack trace:
+#0 /home/depocep/public_html/404.php(11): include()
+#1 {main}
+  thrown in /home/depocep/public_html/footer.php on line 8

@@ -1,0 +1,81 @@
+# =====================
+# HTTPS ve WWW yönlendirme (en üste al)
+# =====================
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# HTTPS yönlendirmesi
+RewriteCond %{HTTPS} off
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# WWW yönlendirmesi
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule (.*) https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# =====================
+# Statik sayfalar ve XML eşlemeleri
+# =====================
+RewriteRule ^sitemap.xml.* sitemap.php [NC,L]
+RewriteRule ^instagram.xml.* instagram.php [NC,L]
+RewriteRule ^n11.xml.* n11xml.php [NC,L]
+RewriteRule ^googlemerchant.xml.* googlemerchant.php [NC,L]
+RewriteRule ^googleadwords.xml.* googleadwords.php [NC,L]
+RewriteRule ^index.html.* index.php [NC,L]
+RewriteRule ^sepetim.html.* sepetim.php [NC,L]
+RewriteRule ^girisyap.html.* girisyap.php [NC,L]
+RewriteRule ^uye_ol.html.* uyelik_devam.php [NC,L]
+RewriteRule ^profilim.html.* profilim.php [NC,L]
+RewriteRule ^haberler.html.* haberler.php [NC,L]
+RewriteRule ^cikisyap.html.* logout.php [NC,L]
+RewriteRule ^siparis_tamamla.html.* bitir.php [NC,L]
+RewriteRule ^odeme_yap.html.* tamamla.php [NC,L]
+RewriteRule ^siparis_sonuc.html.* kksonuc.php [NC,L]
+RewriteRule ^arama.* search.php [NC,L]
+RewriteRule ^iletisim.html.* iletisim.php [NC,L]
+RewriteRule ^404.html.* 404.php [NC,L]
+RewriteRule ^test_error_page_url.* 404.php [NC,L]
+
+# =====================
+# Ürün URL yönlendirmeleri (301 SEO yönlendirmesi)
+# =====================
+
+# Eski format: urun-baslik-2067-urunu → yeni format: urun-baslik (301 yönlendirme)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-zA-Z0-9-]+)-([0-9]+)-urunu/?$ https://www.depocep.com/$1 [R=301,L]
+
+# =====================
+# Ürün sayfaları (yeni yapı)
+# =====================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Yeni format: urun-baslik → urun.php?slug=urun-baslik
+RewriteRule ^([a-zA-Z0-9-]+)/?$ urun.php?slug=$1 [L,QSA]
+
+# =====================
+# Kategori / Etiket / Sayfa URL’leri
+# =====================
+RewriteRule ^category/([0-9a-zA-Z-_]+)/([0-9]+)$ kategori.php?sef=$1&kategori=$2 [L,QSA]
+RewriteRule ^tags/([0-9a-zA-Z-_]+)/([0-9]+)$ tags.php?sef=$1&id=$2 [L,QSA]
+RewriteRule ^sayfa/([0-9a-zA-Z-_]+)/([0-9]+)$ sayfa.php?sef=$1&s_id=$2 [L,QSA]
+
+# =====================
+# 404 yönlendirmesi
+# =====================
+ErrorDocument 404 /404.php
+
+# =====================
+# PHP handler
+# =====================
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74 .php .php7 .phtml
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
